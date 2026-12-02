@@ -1,0 +1,14 @@
+name: Connections SMS Test
+
+on:
+  repository_dispatch:
+    types: [connections_update]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print received results
+        env:
+          RESULTS: ${{ github.event.client_payload.results }}
+        run: printf '%s\n' "$RESULTS"
