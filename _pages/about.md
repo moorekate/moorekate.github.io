@@ -9,7 +9,7 @@ profile:
   image: prof_pic.jpeg
   image_circular: true # crops the image to make it circular
   more_info: >
-    <p>Sr Analytics Engineer, Data Platform, The New York Times</p>
+    <p>Sr Analytics Engineer, The New York Times</p>
 
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -25,9 +25,9 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I've spent half a decade working with data as both an analyst and engineer. 
+I've spent (over) half a decade working with data as both an analyst and engineer. 
 
-Today I write Python and SQL, build and orchestrate pipelines, work with APIs and cloud infrastructure, and spend a lot of time thinking about how data gets from where it starts to where it needs to be.
+Today I write Python and SQL, build and orchestrate pipelines, model data in dbt,work with APIs and cloud infrastructure, and spend a lot of time thinking about how data gets from where it starts to where it needs to be.
 
 I also know what it's like to be the person waiting for that data. I've owned analytics, experimentation, metrics, and models. I've worked with a variety of data formats in both two and three dimensions-- my favorite data representation is the space-time cube, because it sounds like something from Star Trek. 
 
