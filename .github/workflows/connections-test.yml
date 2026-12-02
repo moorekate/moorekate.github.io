@@ -1,14 +1,56 @@
-name: Connections SMS Test
+name: Update Connections
 
 on:
   repository_dispatch:
     types: [connections_update]
 
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: connections-update
+  cancel-in-progress: false
+
 jobs:
-  test:
+  update:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Print received results
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Update Connections YAML
         env:
-          RESULTS: ${{ github.event.client_payload.results }}
-        run: printf '%s\n' "$RESULTS"
+          CONNECTIONS_RESULTS: ${{ github.event.client_payload.results }}
+        run: python scripts/update_connections.py
+
+      - name: Commit and push results
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add _data/connections.yml
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update Connections results"
+            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger website deployment
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
