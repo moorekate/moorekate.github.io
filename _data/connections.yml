@@ -1,6 +1,16 @@
 # the connections widget grabs the first listed (i.e. index 0) game defined in this file
 # new games should be added to the top of this file, as that is what will be displayed onsite
 
+- game: 1275
+  date: 2026-12-07
+  mistakes: 1
+  rows:
+    - "🟦🟦🟦🟦"
+    - "🟨🟩🟪🟩"
+    - "🟪🟪🟪🟪"
+    - "🟨🟨🟨🟨"
+    - "🟩🟩🟩🟩"
+
 - game: 1271
   date: 2026-12-03
   mistakes: 2
